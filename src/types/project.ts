@@ -54,6 +54,7 @@ export type Project = {
   role: string;
   timeline: string;
   tools: string[];
+  toolsLabel?: string;
   focus?: string;
   skills?: string[];
   sections: ProjectSection[];

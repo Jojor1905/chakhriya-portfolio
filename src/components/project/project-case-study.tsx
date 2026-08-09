@@ -101,7 +101,7 @@ export function ProjectCaseStudy({
               </div>
             ) : null}
             <div>
-              <dt>Tools</dt>
+              <dt>{project.toolsLabel ?? "Tools"}</dt>
               <dd>{project.tools.join(", ")}</dd>
             </div>
           </dl>

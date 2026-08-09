@@ -16,7 +16,11 @@ import { contactDetails } from "@/content/contact";
 import { education } from "@/content/education";
 import { internshipExperience } from "@/content/internship";
 import { projects } from "@/content/projects";
-import { methodsAndFrameworks, skillCards, toolLogos } from "@/content/skills";
+import {
+  methodsAndFrameworks,
+  skillCards,
+  toolLogos,
+} from "@/content/skills";
 import type { Dictionary } from "@/content/types";
 import { SiteHeader } from "./site-header";
 

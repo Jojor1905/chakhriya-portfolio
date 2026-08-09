@@ -1,4 +1,7 @@
-import type { SkillCardContent, ToolLogoContent } from "@/types/skill";
+import type {
+  SkillCardContent,
+  ToolLogoContent,
+} from "@/types/skill";
 
 export const skillCards: SkillCardContent[] = [
   {

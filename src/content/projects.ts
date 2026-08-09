@@ -640,6 +640,107 @@ export const projects: Project[] = [
       },
     ],
   },
+  {
+    slug: "get-out-of-the-building",
+    title: "GET OUT OF THE BUILDING PROJECT",
+    shortTitle: "Get Out of the Building",
+    category: "System Analysis · Business Analysis",
+    summary:
+      "GET OUT OF THE BUILDING PROJECT is a collaborative system-analysis project focused on translating business needs into clear process flows, use cases, and structured functional requirements.",
+    coverImage: "/Image/project/get-out/get-out-1.jpg",
+    coverAlt:
+      "Project team gathered with a participant during field research for Get Out of the Building",
+    mediaFit: "cover",
+    role: "System Analysis / Business Analysis / Team Collaboration",
+    timeline: "Team-based academic project",
+    focus: "Team Collaboration · System Analysis · Business Analysis",
+    toolsLabel: "Key deliverables",
+    tools: [
+      "Business Flow",
+      "Development Process Flowchart",
+      "Business Use Case",
+      "Detailed Use Case",
+    ],
+    skills: [
+      "System Analysis",
+      "Business Analysis",
+      "Requirement Gathering",
+      "Process Mapping",
+      "Use Case Modelling",
+      "Analytical Thinking",
+      "Team Collaboration",
+      "Documentation & Communication",
+    ],
+    featured: true,
+    experienceType: "academic",
+    overviewTitle: "Overview",
+    overviewBody:
+      "GET OUT OF THE BUILDING PROJECT is a team-based academic project focused on system analysis and business analysis. The goal of the project was to study a real problem context, understand user and business needs, and transform those insights into structured system documents such as business flow, development process flowchart, business use case, and detailed use case.",
+    sections: [
+      {
+        title: "My Role",
+        body: "Role: System Analysis / Business Analysis / Team Collaboration. I contributed to analysing the business process, organising requirements, and translating them into clear visual documentation. My work focused on helping the team structure the project logically — from understanding the problem and stakeholder interactions to presenting the system flow in a way that is easy to understand.",
+      },
+      {
+        title: "Team Collaboration",
+        body: "This project highlights my ability to work effectively in a team. We collaborated to gather information, discuss possible flows, validate assumptions, and refine the documentation together. I learned how to align different ideas, contribute constructively, and ensure that the final output clearly represented the team’s shared understanding of the system.",
+      },
+      {
+        title: "What We Did",
+        body: "We first identified the business context, process, and stakeholders. Then we translated the requirements into structured system artefacts including a business flow, development process flowchart, business use case, and detailed use case.",
+        images: [
+          {
+            src: "/Image/project/get-out/dev-process-flow.png",
+            alt: "Development process flowchart showing the customer and restaurant order journey",
+            width: 1086,
+            height: 1448,
+            caption:
+              "Development process flowchart translating the order journey into a clear sequence of customer and restaurant actions.",
+          },
+        ],
+      },
+      {
+        title: "Key Deliverables",
+        points: [
+          "Business Flow",
+          "Development Process Flowchart",
+          "Business Use Case",
+          "Detailed Use Case",
+        ],
+        images: [
+          {
+            src: "/Image/project/get-out/business-usecase.png",
+            alt: "Business use case diagram for a restaurant management system",
+            width: 1448,
+            height: 1086,
+            caption:
+              "Business use case mapping the system boundary, stakeholders, and core restaurant-management activities.",
+          },
+          {
+            src: "/Image/project/get-out/detail-usecase.png",
+            alt: "Detailed take-order use case with activity and sequence diagrams",
+            width: 1086,
+            height: 1448,
+            caption:
+              "Detailed use case connecting system interactions with activity and sequence-level documentation.",
+          },
+        ],
+      },
+      {
+        title: "Key Skills Highlighted",
+        points: [
+          "System Analysis",
+          "Business Analysis",
+          "Requirement Gathering",
+          "Process Mapping",
+          "Use Case Modelling",
+          "Analytical Thinking",
+          "Team Collaboration",
+          "Documentation & Communication",
+        ],
+      },
+    ],
+  },
 ];
 
 export const routableProjects = projects.filter((project) => !project.modalOnly);
