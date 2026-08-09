@@ -2,7 +2,7 @@ import type { EducationSection } from "@/types/education";
 
 export const education: EducationSection = {
   label: "Education",
-  title: "Education Timeline",
+  title: "Education",
   subtitle:
     "My academic journey in English–Mathematics and Computer Science.",
   items: [

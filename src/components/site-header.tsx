@@ -15,9 +15,11 @@ export function SiteHeader({ nav, tone = "light" }: SiteHeaderProps) {
   const activeTone = tone === "dark" && isHeroVisible ? "dark" : "light";
   const links = [
     { href: "/#about", label: nav.about },
+    { href: "/#education", label: nav.education },
+    { href: "/#skills", label: nav.skills },
     { href: "/#projects", label: nav.projects },
+    { href: "/#internship", label: nav.experience },
     { href: "/#activity", label: nav.activity },
-    { href: "/#certificate", label: nav.certificate },
     { href: "/#contact", label: nav.contact },
   ];
 
@@ -46,7 +48,7 @@ export function SiteHeader({ nav, tone = "light" }: SiteHeaderProps) {
 
   return (
     <header className="site-header" data-tone={activeTone}>
-      <div className="site-header__inner">
+      <div className="site-header__inner site-container">
         <Link className="site-brand" href="/#top" aria-label="Chakhriya — back to homepage">
           Chakhriya<span aria-hidden="true">.</span>
         </Link>

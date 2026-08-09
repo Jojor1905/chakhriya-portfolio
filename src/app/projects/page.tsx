@@ -16,7 +16,7 @@ export default function ProjectsPage() {
     <>
       <SiteHeader nav={en.nav} />
       <main id="top">
-        <section className="projects-page" aria-labelledby="projects-title">
+        <section className="projects-page site-container" aria-labelledby="projects-title">
           <header className="projects-page__header">
             <p className="section-kicker">Project archive</p>
             <h1 id="projects-title">My Latest Projects</h1>

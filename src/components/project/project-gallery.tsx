@@ -7,9 +7,13 @@ import type { Project } from "@/types/project";
 
 type ProjectGalleryProps = {
   projects: Project[];
+  showCardMetadata?: boolean;
 };
 
-export function ProjectGallery({ projects }: ProjectGalleryProps) {
+export function ProjectGallery({
+  projects,
+  showCardMetadata = true,
+}: ProjectGalleryProps) {
   const [selectedProject, setSelectedProject] = useState<Project | null>(null);
   const triggerRef = useRef<HTMLButtonElement>(null);
 
@@ -39,6 +43,7 @@ export function ProjectGallery({ projects }: ProjectGalleryProps) {
     <>
       <ProjectGrid
         projects={projects}
+        showCardMetadata={showCardMetadata}
         onProjectSelect={handleSelect}
         videoPlaybackEnabled={!selectedProject}
       />

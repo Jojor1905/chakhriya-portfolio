@@ -5,7 +5,10 @@ export type Dictionary = {
   };
   nav: {
     about: string;
+    education: string;
+    skills: string;
     projects: string;
+    experience: string;
     activity: string;
     certificate: string;
     contact: string;

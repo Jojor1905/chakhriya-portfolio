@@ -7,6 +7,7 @@ import { ProjectCard } from "./project-card";
 type ProjectGridProps = {
   projects: Project[];
   returnTo?: string;
+  showCardMetadata?: boolean;
   onProjectSelect?: (project: Project, trigger: HTMLButtonElement) => void;
   videoPlaybackEnabled?: boolean;
 };
@@ -14,16 +15,19 @@ type ProjectGridProps = {
 export function ProjectGrid({
   projects,
   returnTo = "/",
+  showCardMetadata = true,
   onProjectSelect,
   videoPlaybackEnabled = true,
 }: ProjectGridProps) {
   return (
     <StaggerGroup className="project-grid" delay={0.02}>
-      {projects.map((project) => (
+      {projects.map((project, index) => (
         <StaggerItem key={project.slug}>
           <ProjectCard
             project={project}
+            index={index}
             returnTo={returnTo}
+            showCardMetadata={showCardMetadata}
             onSelect={onProjectSelect}
             videoPlaybackEnabled={videoPlaybackEnabled}
           />

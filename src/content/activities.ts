@@ -33,7 +33,7 @@ export const activities: Activity[] = [
   {
     title: "Mini Hackathon",
     category: "Team Challenge",
-    organiser: "Organiser to be confirmed",
+    organiser: "Bangkok University",
     year: "2026",
     role: "Researcher & AI Model Trainer",
     image: "/Image/Activity/mini-hackathon.jpg",

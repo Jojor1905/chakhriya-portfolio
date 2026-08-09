@@ -7,18 +7,24 @@ import type { Project } from "@/types/project";
 
 type ProjectCardProps = {
   project: Project;
+  index?: number;
   returnTo?: string;
+  showCardMetadata?: boolean;
   onSelect?: (project: Project, trigger: HTMLButtonElement) => void;
   videoPlaybackEnabled?: boolean;
 };
 
 export function ProjectCard({
   project,
+  index = 0,
   returnTo = "/",
+  showCardMetadata = true,
   onSelect,
   videoPlaybackEnabled = true,
 }: ProjectCardProps) {
   const safeReturnTo = getSafeInternalPath(returnTo);
+  const isInternshipCard = project.experienceType === "internship";
+  const shouldShowMetadata = showCardMetadata && !isInternshipCard;
 
   const content = (
     <>
@@ -42,13 +48,20 @@ export function ProjectCard({
         )}
       </div>
       <div className="project-card__content">
-        {project.contextLabel ? (
-          <p className="project-card__context">{project.contextLabel}</p>
+        {shouldShowMetadata ? (
+          <>
+            <p className="project-card__number">
+              Project {String(index + 1).padStart(2, "0")}
+            </p>
+            {project.contextLabel ? (
+              <p className="project-card__context">{project.contextLabel}</p>
+            ) : null}
+            <div className="project-card__meta">
+              <p>{project.category}</p>
+              {project.year ? <p>{project.year}</p> : null}
+            </div>
+          </>
         ) : null}
-        <div className="project-card__meta">
-          <p>{project.category}</p>
-          {project.year ? <p>{project.year}</p> : null}
-        </div>
         <div className="project-card__title-row">
           <h3>{project.shortTitle ?? project.title}</h3>
           <ArrowUpRightIcon className="project-card__arrow arrow-icon" aria-hidden="true" />
@@ -59,7 +72,11 @@ export function ProjectCard({
   );
 
   return (
-    <article className={`project-card project-card--${project.slug}`}>
+    <article
+      className={`project-card project-card--${project.slug}${
+        shouldShowMetadata ? "" : " project-card--compact"
+      }`}
+    >
       {onSelect ? (
         <button
           className="project-card__link"

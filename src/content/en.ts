@@ -7,10 +7,13 @@ export const en: Dictionary = {
       "A portfolio connecting product design, frontend implementation, and AI-assisted development.",
   },
   nav: {
-    about: "About Me",
-    projects: "Latest Projects",
+    about: "About",
+    education: "Education",
+    skills: "Skills",
+    projects: "Work",
+    experience: "Experience",
     activity: "Activity",
-    certificate: "Certificate",
+    certificate: "Certificates",
     contact: "Contact",
     menuLabel: "Primary navigation",
     mobileMenu: "Menu",
@@ -21,7 +24,7 @@ export const en: Dictionary = {
     title: "Hello, I'm Chakhriya Korada",
     subtitle:
       "I'm a fourth-year student at Bangkok University, Faculty of Information Technology and Innovation, majoring in Computer Science.",
-    primaryAction: "View Latest Projects",
+    primaryAction: "My CV",
     secondaryAction: "LinkedIn",
   },
   profileSummary: [
@@ -143,7 +146,8 @@ export const en: Dictionary = {
   skills: {
     label: "Skills",
     title: "Skills & Tools",
-    subtitle: "A selection of the tools, methods, and technologies I work with.",
+    subtitle:
+      "A selection of tools, methods, and technologies I use across design, development, AI, and product work.",
   },
   contact: {
     kicker: "Contact",

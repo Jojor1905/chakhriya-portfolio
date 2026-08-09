@@ -228,7 +228,7 @@ export const projects: Project[] = [
     year: "2026",
     summary:
       "A working prototype that connects AI-assisted skin analysis with personalised skincare recommendations.",
-    coverImage: "/Image/project/skincare/Skincare1.png",
+    coverImage: "/Image/project/skincare/skincare-2.png",
     coverAlt:
       "Wela prototype screens showing image submission, skin analysis results, and skincare recommendations",
     mediaFit: "contain",
@@ -446,42 +446,54 @@ export const projects: Project[] = [
   },
   {
     slug: "kombatx-ai",
-    title: "KombatX.ai",
-    category: "Sports analytics · Dashboard",
-    year: "2025",
+    title: "KombatX.ai — AI Sports Analytics Prototype",
+    shortTitle: "KombatX.ai",
+    category: "Sports analytics · Computer vision",
+    year: "2026",
     summary:
-      "Elevating Muay Thai into a world-class, data-driven sport through AI and computer vision.",
+      "An AI-assisted sports analytics prototype exploring how computer vision can support Muay Thai performance analysis.",
     coverImage: "/projects/kombatx-ai.svg",
     coverAlt:
       "KombatX.ai sports analytics dashboard with match timelines and performance panels",
     video: "/videos/projects/kombatx-preview.mp4",
     figmaUrl:
       "https://www.figma.com/design/mYrgs4ChCUfCzLrhAyGH06/Konbatx.ai?node-id=0-1&t=g8KJOTv5NYIXX7yt-1",
-    role: "UX/UI Designer & AI Data Integrator",
-    timeline: "Academic Project · 2025",
-    tools: ["Figma", "Python", "YOLO", "MediaPipe", "React", "Tailwind CSS"],
+    role: "AI Researcher & Prototype Model Trainer",
+    timeline: "Academic Project · 2026",
+    tools: [
+      "Roboflow",
+      "YOLO",
+      "Computer Vision",
+      "Object Detection",
+      "Dataset Preparation",
+      "Image Annotation",
+      "AI Research",
+      "Prototype Model Training",
+    ],
     featured: true,
     experienceType: "internship",
     organisation: "Allmass Idea",
     contextLabel: "Allmass Idea Internship Project",
     overviewTitle: "Project Overview",
+    overviewBody:
+      "This project explored how AI and computer vision could be applied to sports analytics for Muay Thai. My contribution focused on AI research and prototype model training. I researched object-detection approaches, prepared a dataset of 500 images, labelled the dataset in Roboflow, and used YOLO to train an early-stage prototype model for concept validation.",
     sections: [
       {
-        title: "The Challenge & Vision",
+        title: "AI Research & Dataset Preparation",
         subsections: [
           {
-            title: "Problem",
-            body: "Although Muay Thai is internationally recognised, scoring and performance analysis still rely heavily on human observation. This can contribute to subjective judging debates and limits the precise, actionable performance insights available to coaches and fighters.",
+            title: "Research Focus",
+            body: "Researched AI and computer vision approaches relevant to sports analytics and object detection, with a focus on how they could support Muay Thai performance analysis.",
           },
           {
-            title: "Vision",
-            body: "KombatX.ai explores how computer vision can extract combat data from fight footage and transform it into understandable performance insights. The concept aims to support Muay Thai’s evolution into a modern, measurable sports experience similar to the data-led presentation used in major international sports.",
+            title: "Dataset Preparation",
+            body: "Prepared a prototype dataset of 500 images, then labelled and annotated the dataset in Roboflow before training. Roboflow helped me organise and manage the training data throughout the preparation process.",
           },
         ],
       },
       {
         title: "Behind the AI: Data Pipeline & Training",
-        body: "A central part of my role was connecting raw visual data with the final user experience.",
+        body: "I worked through the dataset and training workflow step by step, from image preparation and annotation to early model testing.",
         images: [
           {
             src: "/Image/project/kombat/kombat1.png",
@@ -490,92 +502,51 @@ export const projects: Project[] = [
             height: 677,
           },
           {
-            src: "/Image/project/kombat/kombat2.png",
-            alt: "KombatX.ai visual identity reference showing the colour palette, logo, and typography",
-            width: 2274,
-            height: 4703,
+            src: "/Image/project/kombat/dat-label.png",
+            alt: "Dataset labelling in Roboflow for the KombatX.ai prototype",
+            width: 1724,
+            height: 847,
+            caption: "Dataset labelling in Roboflow",
           },
         ],
         subsections: [
           {
             title: "Data Collection & Sourcing",
-            body: "Collected and reviewed authentic Muay Thai fight footage from broadcast and stadium environments to expose the model to varied lighting, camera angles, movement patterns, and real competition conditions.",
+            body: "Collected and reviewed Muay Thai imagery to create a practical starting point for training experiments.",
           },
           {
             title: "Data Processing & Annotation",
-            body: "Prepared and annotated visual data for object-detection experiments, including targets such as gloves, heads, and body areas. The workflow also considered ways to reduce irrelevant detections, such as referees and background elements.",
-          },
-          {
-            title: "Pose Estimation",
-            body: "Used MediaPipe Pose to extract 33 body landmarks and explore real-time skeletal tracking. These coordinates supported experiments involving movement, posture, and joint-angle analysis.",
+            body: "Labelled and annotated the 500-image dataset in Roboflow before training, using the platform to keep the data organised and ready for model experiments.",
           },
           {
             title: "AI Model Training",
-            body: "Explored how pose landmarks, object detection, and calculated joint angles could be used to classify Muay Thai techniques—including punches, kicks, knees, and elbows—and support strike-analysis concepts such as attempted versus landed attacks.",
+            body: "Trained a prototype object-detection model using YOLO to explore detection in a Muay Thai context.",
           },
         ],
       },
       {
-        title: "UX/UI Design Process & Brand Identity",
+        title: "Key Contributions",
+        points: [
+          "Researched AI and computer vision approaches relevant to sports analytics and object detection.",
+          "Prepared a prototype dataset of 500 images for training experiments.",
+          "Labelled and annotated the dataset in Roboflow before model training.",
+          "Used Roboflow to organise, manage, and prepare training data.",
+          "Trained a prototype YOLO model to explore object detection in a Muay Thai context.",
+          "Evaluated the prototype model to understand feasibility, limitations, and future improvement opportunities.",
+        ],
+      },
+      {
+        title: "Prototype Validation",
         subsections: [
           {
-            title: "Brand Direction",
-            body: "Developed a dark and neon-orange visual direction to communicate speed, energy, impact, and modern sports technology. The design intentionally moved away from traditional decorative patterns to position KombatX.ai as a contemporary, globally relevant sports product.",
-          },
-          {
-            title: "Logo Design",
-            body: "Designed the “K” emblem to communicate forward movement, agility, and impact while remaining suitable for digital dashboards and broadcast applications.",
-          },
-          {
-            title: "Typography",
-            body: "Selected Bebas Neue for prominent headings and data points because its condensed structure supports strong visual hierarchy and high-impact sports communication.",
-          },
-          {
-            title: "Information Architecture",
-            body: "Structured the experience as a progressive story:",
-          },
-        ],
-        points: [
-          "High-impact Hero introduction",
-          "Problem and vision",
-          "AI detection demonstration",
-          "Performance insights",
-          "Analytics dashboard",
-        ],
-      },
-      {
-        title: "Designing for Three Key Personas",
-        personas: [
-          {
-            title: "Coaches & Fighters",
-            body: "Designed Strike Analytics and Hit Points modules to help users review weapon usage, target distribution, opponent tendencies, and tactical patterns. These insights could support training analysis and round-by-round decision-making.",
-          },
-          {
-            title: "Judges & Officials",
-            body: "Designed objective reference metrics such as attempted and landed strikes to explore how technology could support—not replace—professional judging and reduce ambiguity during post-fight review.",
-          },
-          {
-            title: "Fans & Broadcasters",
-            body: "Created visually digestible performance metrics and match-overview modules that could be adapted for live broadcasts, helping audiences understand fight momentum and athlete performance more easily.",
+            title: "Early-stage Testing",
+            body: "Used the trained model for early-stage prototype validation. The experiments helped me assess what was feasible, identify current limitations, and understand where further data and training would be needed.",
           },
         ],
       },
       {
-        title: "Impact & Value for Thailand",
-        impactPoints: [
-          {
-            title: "Modernising a National Heritage",
-            body: "KombatX.ai demonstrates how Thailand’s national sport could be supported by modern analytics while respecting its cultural identity and competitive traditions.",
-          },
-          {
-            title: "Supporting Fairness & Transparency",
-            body: "Computer-vision metrics could provide additional reference data for fight analysis and review, supporting clearer discussion around performance and scoring.",
-          },
-          {
-            title: "Developing World-Class Athletes",
-            body: "Structured performance data could help coaches and training camps identify patterns, measure progress, and develop more targeted training strategies.",
-          },
-        ],
+        title: "Key Learning",
+        body: "This project strengthened my understanding of dataset preparation, image annotation, object-detection training, and the practical limits of an early AI prototype.",
       },
     ],
   },

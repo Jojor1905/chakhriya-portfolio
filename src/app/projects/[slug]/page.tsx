@@ -49,7 +49,7 @@ export default async function ProjectDetailPage({
     <>
       <SiteHeader nav={en.nav} />
       <main id="top">
-        <article className="case-study">
+        <article className="case-study site-container">
           <BackLink className="case-study__back" />
           <ProjectCaseStudy project={project} headingId="project-title" />
 

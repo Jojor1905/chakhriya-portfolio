@@ -16,7 +16,6 @@ export function HeroPortrait() {
           sizes="(max-width: 900px) calc(100vw - 40px), 52vw"
         />
       </div>
-      <figcaption>Chakhriya Korada</figcaption>
     </figure>
   );
 }

@@ -1,25 +1,22 @@
 import Image from "next/image";
-import { ArrowDownIcon } from "@/components/icons/arrow-icons";
 import { ActivityList } from "@/components/activity/activity-list";
 import { CertificateSlider } from "@/components/certificate/certificate-slider";
 import { ContactSection } from "@/components/contact/contact-section";
 import { EducationTimeline } from "@/components/education/education-timeline";
-import { HeroHeading } from "@/components/hero/hero-heading";
 import { HeroPortrait } from "@/components/hero/hero-portrait";
 import { HeroScene } from "@/components/hero/hero-scene";
-import { SkyAtmosphere } from "@/components/hero/sky-atmosphere";
 import { Reveal, StaggerGroup, StaggerItem } from "@/components/motion/reveal";
-import { SectionAtmosphere } from "@/components/layout/section-atmosphere";
-import { ProfileSummary } from "@/components/profile-summary";
 import { ProjectGallery } from "@/components/project/project-gallery";
+import { MethodChipList } from "@/components/skills/method-chip-list";
 import { SkillCard } from "@/components/skills/skill-card";
+import { ToolLogoGrid } from "@/components/skills/tool-logo-grid";
 import { activities as activityItems } from "@/content/activities";
 import { certificates } from "@/content/certificates";
 import { contactDetails } from "@/content/contact";
 import { education } from "@/content/education";
 import { internshipExperience } from "@/content/internship";
 import { projects } from "@/content/projects";
-import { skillGroups } from "@/content/skills";
+import { methodsAndFrameworks, skillCards, toolLogos } from "@/content/skills";
 import type { Dictionary } from "@/content/types";
 import { SiteHeader } from "./site-header";
 
@@ -28,13 +25,6 @@ type HomePageProps = {
 };
 
 export function HomePage({ dictionary }: HomePageProps) {
-  /*
-   * THESIS: A portfolio that reads like a composed studio introduction, not a card catalogue.
-   * OWN-WORLD: Ink field, ivory paper, muted olive annotation, serif display, and precise sans detail.
-   * STORY: Recruiters meet the person first, then move through evidence of work and learning.
-   * FIRST VIEWPORT: Editorial copy anchors the left; a real portrait and contour field give the right its weight.
-   * FORM: A full-height, asymmetric studio plate with an original code-built atmospheric layer.
-   */
   const {
     nav,
     hero,
@@ -47,7 +37,8 @@ export function HomePage({ dictionary }: HomePageProps) {
     contact,
     footer,
   } = dictionary;
-  const latestProjects = projects.filter(
+  const [heroRole, heroTechnology] = hero.label.split(" & ");
+  const selectedProjects = projects.filter(
     (project) => project.experienceType !== "internship",
   );
   const internshipProjects = projects.filter(
@@ -56,7 +47,6 @@ export function HomePage({ dictionary }: HomePageProps) {
   const internshipPeriod = [
     internshipExperience.organisation,
     internshipExperience.period,
-    internshipExperience.status,
   ]
     .filter(Boolean)
     .join(" · ");
@@ -66,79 +56,116 @@ export function HomePage({ dictionary }: HomePageProps) {
       <SiteHeader nav={nav} tone="dark" />
       <main id="top">
         <div className="hero" aria-labelledby="hero-title">
-          <SkyAtmosphere />
           <HeroScene>
             <div className="hero__content">
               <p className="hero__label">{hero.label}</p>
-              <HeroHeading id="hero-title" title={hero.title} />
+              <h1 id="hero-title" className="hero-title">
+                <span className="hero-title__line">{heroRole}</span>
+                <span className="hero-title__line">&amp; {heroTechnology}</span>
+              </h1>
+              <p className="hero__name">{hero.title.replace("Hello, I'm ", "")}</p>
               <p className="hero__subtitle">{hero.subtitle}</p>
               <div className="hero__actions">
-                <a className="button button--primary" href="#projects">
+                <a
+                  className="button button--primary"
+                  href="/docs/Chakhriya-Kora-CV.pdf"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  aria-label="Open CV"
+                >
                   {hero.primaryAction}
                 </a>
                 <a
-                  className="button button--secondary button--linkedin"
+                  className="button hero-linkedin"
                   href={contactDetails.linkedInUrl}
                   target="_blank"
                   rel="noopener noreferrer"
-                  aria-label="Open Chakhriya Korada's LinkedIn profile"
+                  aria-label="Open LinkedIn profile"
                 >
-                  <Image
-                    className="button__linkedin-logo"
-                    src="/Image/icons/linkedin.svg"
-                    alt=""
-                    width={112}
-                    height={28}
-                    unoptimized
-                    aria-hidden="true"
-                  />
+                  <Image className="hero-linkedin__logo" src="/Image/icons/linkedin.svg" alt="" width={112} height={28} unoptimized aria-hidden="true" />
                 </a>
               </div>
-              <a className="hero__scroll-cue" href="#about">
-                <span>Scroll to explore</span>
-                <ArrowDownIcon className="arrow-icon" aria-hidden="true" />
-              </a>
+              <dl className="hero__facts" aria-label="Profile summary">
+                {profileSummary.map((item) => (
+                  <div key={item.label}>
+                    <dt>{item.label}</dt>
+                    <dd>{item.value}</dd>
+                  </div>
+                ))}
+              </dl>
             </div>
             <HeroPortrait />
           </HeroScene>
         </div>
 
-        <div className="portfolio-atmosphere">
-          <section
+        <section
           className="section about"
           id="about"
           aria-labelledby="about-title"
-          >
-            <SectionAtmosphere tone="mist" />
-            <div className="section-container">
-              <StaggerGroup className="about__content" delay={0.02}>
-                <StaggerItem distance={16}><p className="about__label">{about.kicker}</p></StaggerItem>
-                <StaggerItem distance={24}><h2 id="about-title">{about.title.base} <span className="about__title-accent">{about.title.accent}</span></h2></StaggerItem>
-                {about.body.map((paragraph) => <StaggerItem distance={18} key={paragraph}><p className="about__body">{paragraph}</p></StaggerItem>)}
-              </StaggerGroup>
+        >
+          <div className="section-container site-container">
+            <header className="about__header">
+              <p className="about__label">{about.kicker}</p>
+              <h2 id="about-title">{about.title.base} <span className="about__title-accent">{about.title.accent}</span></h2>
+            </header>
+            <div className="about__layout">
+              <div className="about__image-frame">
+                <Image
+                  className="about__image"
+                  src="/Image/profile/me.jpg"
+                  alt="Portrait of Chakhriya Korada"
+                  width={1236}
+                  height={1325}
+                  sizes="(max-width: 767px) calc(100vw - 40px), (max-width: 1199px) 42vw, 520px"
+                />
+              </div>
+              <div className="about__body-column">
+                {about.body.map((paragraph, index) => (
+                  <p className={`about__body${index === 0 ? " about__body--lead" : ""}`} key={paragraph}>
+                    {paragraph}
+                  </p>
+                ))}
+              </div>
             </div>
-          </section>
+          </div>
+        </section>
 
-          <ProfileSummary items={profileSummary} />
-
-          <EducationTimeline education={education} />
+        <EducationTimeline education={education} />
 
         <section
           className="section skills"
           id="skills"
           aria-labelledby="skills-title"
         >
-          <SectionAtmosphere tone="structured" />
-          <div className="section-container">
+          <div className="section-container site-container">
             <Reveal className="section-heading skills__heading" as="header" distance={24}>
+              <p className="section-kicker">{skills.label}</p>
               <h2 id="skills-title">{skills.title}</h2>
               <p>{skills.subtitle}</p>
             </Reveal>
             <StaggerGroup className="skills__grid">
-              {skillGroups.map((group) => (
-                <StaggerItem key={group.title}><SkillCard group={group} /></StaggerItem>
+              {skillCards.map((card) => (
+                <StaggerItem key={card.title}><SkillCard card={card} /></StaggerItem>
               ))}
             </StaggerGroup>
+            <Reveal
+              className="tools-logo-wall"
+              as="div"
+              distance={18}
+              aria-labelledby="tools-logo-title"
+            >
+              <h3 id="tools-logo-title">Tools &amp; Technologies</h3>
+              <ToolLogoGrid tools={toolLogos} />
+            </Reveal>
+            <Reveal
+              className="methods-frameworks"
+              as="div"
+              distance={18}
+              aria-labelledby="methods-frameworks-title"
+            >
+              <h3 id="methods-frameworks-title">Methods &amp; Frameworks</h3>
+              <MethodChipList methods={methodsAndFrameworks} />
+            </Reveal>
           </div>
         </section>
 
@@ -147,14 +174,15 @@ export function HomePage({ dictionary }: HomePageProps) {
           id="projects"
           aria-labelledby="work-title"
         >
-          <SectionAtmosphere tone="quiet" />
-          <div className="section-container">
-            <Reveal className="section-heading selected-work__heading" as="header" distance={24}>
+          <div className="section-container site-container">
+            <Reveal className="section-heading projects-header" as="header" distance={24}>
               <h2 id="work-title">{work.title}</h2>
               <p>{work.intro}</p>
             </Reveal>
-
-            <ProjectGallery projects={latestProjects} />
+            <ProjectGallery
+              projects={selectedProjects}
+              showCardMetadata={false}
+            />
           </div>
         </section>
 
@@ -163,32 +191,33 @@ export function HomePage({ dictionary }: HomePageProps) {
           id="internship"
           aria-labelledby="internship-title"
         >
-          <SectionAtmosphere tone="mist" />
-          <div className="section-container">
+          <div className="section-container site-container internship-inner">
             <div className="section-heading internship__heading">
               <Reveal as="div" distance={18}>
                 <p className="section-kicker">{internshipExperience.kicker}</p>
                 <h2 id="internship-title">{internshipExperience.title}</h2>
               </Reveal>
               <Reveal className="internship__meta" as="div" distance={18} delay={0.06}>
-                <p className="internship__period">{internshipPeriod}</p>
-              </Reveal>
-              <div className="internship__intro">
-                <Reveal className="internship__logo-frame" as="div" axis="x" distance={-24}>
+                <div className="internship-company">
                   <Image
-                    className="internship__logo"
+                    className="internship-company__logo"
                     src="/Image/icons/allmass.png"
                     alt="Allmass Idea logo"
-                    width={1200}
-                    height={630}
+                    width={48}
+                    height={48}
                   />
-                </Reveal>
-                <Reveal as="div" axis="x" distance={24} delay={0.08}>
-                  <p>{internshipExperience.intro}</p>
-                </Reveal>
-              </div>
+                  <p className="internship__period">{internshipPeriod}</p>
+                </div>
+              </Reveal>
+              <Reveal
+                className="internship__intro internship-body"
+                as="div"
+                distance={18}
+                delay={0.08}
+              >
+                <p>{internshipExperience.intro}</p>
+              </Reveal>
             </div>
-
             <ProjectGallery projects={internshipProjects} />
           </div>
         </section>
@@ -198,8 +227,7 @@ export function HomePage({ dictionary }: HomePageProps) {
           id="activity"
           aria-labelledby="activities-title"
         >
-          <SectionAtmosphere tone="mist" />
-          <div className="section-container">
+          <div className="section-container site-container">
             <Reveal className="section-heading" as="header" distance={24}>
               <p className="section-kicker">{activities.kicker}</p>
               <h2 id="activities-title">{activities.title}</h2>
@@ -214,8 +242,7 @@ export function HomePage({ dictionary }: HomePageProps) {
           id="certificate"
           aria-labelledby="achievements-title"
         >
-          <SectionAtmosphere tone="airy" />
-          <div className="section-container">
+          <div className="section-container site-container">
             <Reveal className="achievements__intro" as="div" distance={24}>
               <p className="section-kicker">{achievements.kicker}</p>
               <h2 id="achievements-title">{achievements.title}</h2>
@@ -228,7 +255,6 @@ export function HomePage({ dictionary }: HomePageProps) {
         </section>
 
           <ContactSection contact={contact} footer={footer} />
-        </div>
       </main>
     </>
   );

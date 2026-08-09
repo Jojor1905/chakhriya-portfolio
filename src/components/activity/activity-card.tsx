@@ -2,8 +2,11 @@
 
 import Image from "next/image";
 import Link from "next/link";
-import { useEffect, useState } from "react";
-import { ArrowUpRightIcon } from "@/components/icons/arrow-icons";
+import { useRef, useState, type TransitionEvent } from "react";
+import {
+  ArrowDownIcon,
+  ArrowUpRightIcon,
+} from "@/components/icons/arrow-icons";
 import type { Activity } from "@/types/activity";
 
 type ActivityCardProps = {
@@ -12,11 +15,10 @@ type ActivityCardProps = {
 };
 
 export function ActivityCard({ activity, index }: ActivityCardProps) {
-  const [isMobile, setIsMobile] = useState(false);
-  const [isExpanded, setIsExpanded] = useState(true);
+  const [isExpanded, setIsExpanded] = useState(false);
+  const shouldScrollAfterCollapse = useRef(false);
   const cardClassName = [
     "activity-card",
-    index % 2 === 1 ? "activity-card--media-right" : "",
     activity.href ? "activity-card--linked" : "",
   ]
     .filter(Boolean)
@@ -24,22 +26,63 @@ export function ActivityCard({ activity, index }: ActivityCardProps) {
   const imageFit = activity.imageFit ?? "cover";
   const detailsId = `activity-details-${index}`;
 
-  useEffect(() => {
-    const query = window.matchMedia("(max-width: 767px)");
-    const update = () => {
-      setIsMobile(query.matches);
-      setIsExpanded(!query.matches);
-    };
+  const scrollToActivitySection = () => {
+    const activitySection = document.getElementById("activity");
 
-    update();
-    query.addEventListener("change", update);
-    return () => query.removeEventListener("change", update);
-  }, []);
+    if (!activitySection) {
+      return;
+    }
+
+    const prefersReducedMotion = window.matchMedia(
+      "(prefers-reduced-motion: reduce)",
+    ).matches;
+
+    activitySection.scrollIntoView({
+      behavior: prefersReducedMotion ? "auto" : "smooth",
+      block: "start",
+    });
+  };
+
+  const handleDetailsToggle = () => {
+    if (!isExpanded) {
+      shouldScrollAfterCollapse.current = false;
+      setIsExpanded(true);
+      return;
+    }
+
+    shouldScrollAfterCollapse.current = true;
+    setIsExpanded(false);
+
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+      window.requestAnimationFrame(() => {
+        if (!shouldScrollAfterCollapse.current) {
+          return;
+        }
+
+        shouldScrollAfterCollapse.current = false;
+        scrollToActivitySection();
+      });
+    }
+  };
+
+  const handleCollapseTransitionEnd = (
+    event: TransitionEvent<HTMLDivElement>,
+  ) => {
+    if (
+      event.target !== event.currentTarget ||
+      event.propertyName !== "grid-template-rows" ||
+      !shouldScrollAfterCollapse.current
+    ) {
+      return;
+    }
+
+    shouldScrollAfterCollapse.current = false;
+    scrollToActivitySection();
+  };
 
   return (
     <article
       className={cardClassName}
-      data-mobile-disclosure={isMobile || undefined}
       data-expanded={isExpanded || undefined}
     >
       <div
@@ -53,7 +96,7 @@ export function ActivityCard({ activity, index }: ActivityCardProps) {
             alt={activity.imageAlt}
             fill
             className={`activity-card__image activity-card__image--${imageFit}`}
-            sizes="(max-width: 899px) calc(100vw - 40px), (max-width: 1504px) 46vw, 690px"
+            sizes="(max-width: 767px) calc(100vw - 40px), (max-width: 1099px) 46vw, 30vw"
           />
         ) : (
           <span className="activity-card__placeholder-label">
@@ -65,30 +108,25 @@ export function ActivityCard({ activity, index }: ActivityCardProps) {
       <div className="activity-card__content">
         <div className="activity-card__meta">
           <p>{activity.category}</p>
-          <p>{activity.year}</p>
+          <time dateTime={activity.year}>{activity.year}</time>
         </div>
 
         <h3>{activity.title}</h3>
-        <button
-          className="activity-card__details-toggle"
-          type="button"
-          aria-expanded={isExpanded}
-          aria-controls={detailsId}
-          onClick={() => setIsExpanded((expanded) => !expanded)}
+        <p className="activity-card__organiser">
+          <span>Organiser</span>
+          {activity.organiser}
+        </p>
+        <p className="activity-card__summary">
+          {activity.cardSummary ?? activity.summary}
+        </p>
+
+        <div
+          className="activity-card__details-panel"
+          id={detailsId}
+          aria-hidden={!isExpanded}
+          onTransitionEnd={handleCollapseTransitionEnd}
         >
-          {isExpanded ? "Hide details" : "View details"}
-        </button>
-
-        <div className="activity-card__details-panel" id={detailsId}>
           <div className="activity-card__details-panel-inner">
-            <p className="activity-card__organiser">
-              <span>Organiser</span>
-              {activity.organiser}
-            </p>
-            <p className="activity-card__summary">
-              {activity.cardSummary ?? activity.summary}
-            </p>
-
             <dl className="activity-card__details">
               <div className="activity-card__detail activity-card__detail--role">
                 <dt>Role</dt>
@@ -96,11 +134,11 @@ export function ActivityCard({ activity, index }: ActivityCardProps) {
               </div>
               <div className="activity-card__detail">
                 <dt>Contribution</dt>
-                <dd>{activity.cardContribution ?? activity.contribution}</dd>
+                <dd>{activity.contribution}</dd>
               </div>
               <div className="activity-card__detail">
                 <dt>Outcome / Key learning</dt>
-                <dd>{activity.cardOutcome ?? activity.outcome}</dd>
+                <dd>{activity.outcome}</dd>
               </div>
             </dl>
 
@@ -116,13 +154,29 @@ export function ActivityCard({ activity, index }: ActivityCardProps) {
               <Link
                 className="activity-card__link"
                 href={activity.href}
+                tabIndex={isExpanded ? undefined : -1}
                 aria-label={`View activity: ${activity.title}`}
               >
-                View activity <ArrowUpRightIcon className="arrow-icon" aria-hidden="true" />
+                View activity
+                <ArrowUpRightIcon className="arrow-icon" aria-hidden="true" />
               </Link>
             ) : null}
           </div>
         </div>
+
+        <button
+          className="activity-card__details-toggle"
+          type="button"
+          aria-expanded={isExpanded}
+          aria-controls={detailsId}
+          onClick={handleDetailsToggle}
+        >
+          <span>{isExpanded ? "Show less" : "View details"}</span>
+          <ArrowDownIcon
+            className="activity-card__toggle-icon"
+            aria-hidden="true"
+          />
+        </button>
       </div>
     </article>
   );

@@ -1,6 +1,5 @@
 import Image from "next/image";
 import { ArrowUpRightIcon } from "@/components/icons/arrow-icons";
-import { SectionAtmosphere } from "@/components/layout/section-atmosphere";
 import { Reveal, StaggerGroup, StaggerItem } from "@/components/motion/reveal";
 import { contactDetails } from "@/content/contact";
 import type { Dictionary } from "@/content/types";
@@ -17,8 +16,7 @@ export function ContactSection({ contact, footer }: ContactSectionProps) {
       id="contact"
       aria-labelledby="contact-title"
     >
-      <SectionAtmosphere tone="dusk" />
-      <div className="section-container">
+      <div className="section-container site-container">
         <div className="contact-section__top">
           <Reveal className="contact-section__heading" as="header" distance={24}>
             <p className="section-kicker">{contact.kicker}</p>

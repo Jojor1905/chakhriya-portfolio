@@ -1,24 +1,14 @@
-export type SkillIconItem = {
-  name: string;
-  icon: string;
-  alt: string;
-  group: string;
-};
-
-export type SkillTextItem = {
-  name: string;
-  group: string;
-  type: "method" | "framework" | "technology";
-};
-
-export type SkillSection = {
-  title: string;
-  iconItems?: SkillIconItem[];
-  textItems?: SkillTextItem[];
-};
-
-export type SkillGroup = {
+export type SkillCardContent = {
   title: string;
   description: string;
-  sections: SkillSection[];
+  icon: {
+    src: string;
+    alt: string;
+  };
+};
+
+export type ToolLogoContent = {
+  name: string;
+  src: string;
+  alt: string;
 };

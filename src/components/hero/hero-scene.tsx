@@ -5,5 +5,5 @@ type HeroSceneProps = {
 };
 
 export function HeroScene({ children }: HeroSceneProps) {
-  return <div className="hero-scene">{children}</div>;
+  return <div className="hero-scene site-container">{children}</div>;
 }
