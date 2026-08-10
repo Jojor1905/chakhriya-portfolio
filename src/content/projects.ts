@@ -458,6 +458,13 @@ export const projects: Project[] = [
     video: "/videos/projects/kombatx-preview.mp4",
     figmaUrl:
       "https://www.figma.com/design/mYrgs4ChCUfCzLrhAyGH06/Konbatx.ai?node-id=0-1&t=g8KJOTv5NYIXX7yt-1",
+    prototypeLink: {
+      url: "https://kombatx-ai-frontend.vercel.app",
+      label: "View Prototype",
+      ariaLabel: "Open the KombatX.ai prototype in a new tab",
+      icon: "/Image/project/kombat/logo-kombat.svg",
+      iconAlt: "KombatX.ai",
+    },
     role: "AI Researcher & Prototype Model Trainer",
     timeline: "Academic Project · 2026",
     tools: [

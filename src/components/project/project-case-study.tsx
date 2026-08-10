@@ -40,6 +40,26 @@ export function ProjectCaseStudy({
     </a>
   ) : null;
 
+  const prototypeLink = project.prototypeLink ? (
+    <a
+      className="case-study__figma-link"
+      href={project.prototypeLink.url}
+      target="_blank"
+      rel="noopener noreferrer"
+      aria-label={project.prototypeLink.ariaLabel}
+    >
+      <Image
+        className="case-study__prototype-icon"
+        src={project.prototypeLink.icon}
+        alt={project.prototypeLink.iconAlt}
+        width={24}
+        height={24}
+      />
+      <span>{project.prototypeLink.label}</span>
+      <ArrowUpRightIcon className="case-study__figma-arrow arrow-icon" aria-hidden="true" />
+    </a>
+  ) : null;
+
   return (
     <>
       <header className="case-study__hero">
@@ -112,10 +132,11 @@ export function ProjectCaseStudy({
               ))}
             </ul>
           ) : null}
-          {project.githubLinks?.length ? (
+          {project.prototypeLink || project.githubLinks?.length ? (
             <div className="case-study__action-links">
               {figmaLink}
-              {project.githubLinks.map((link) => (
+              {prototypeLink}
+              {project.githubLinks?.map((link) => (
                 <a
                   className="case-study__figma-link"
                   href={link.url}

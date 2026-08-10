@@ -46,6 +46,13 @@ export type Project = {
   video?: string;
   figmaUrl?: string;
   figmaAriaLabel?: string;
+  prototypeLink?: {
+    url: string;
+    label: string;
+    ariaLabel: string;
+    icon: string;
+    iconAlt: string;
+  };
   githubLinks?: Array<{
     url: string;
     label: string;
