@@ -2,11 +2,14 @@ export type ProjectSection = {
   title: string;
   body?: string;
   steps?: string[];
+  imageLayout?: "stack" | "gallery";
   images?: Array<{
     src: string;
     alt: string;
     width: number;
     height: number;
+    label?: string;
+    openable?: boolean;
     caption?: string;
   }>;
   points?: string[];
@@ -35,6 +38,7 @@ export type Project = {
   slug: string;
   title: string;
   shortTitle?: string;
+  subtitle?: string;
   category: string;
   year?: string;
   summary: string;
@@ -66,6 +70,9 @@ export type Project = {
   skills?: string[];
   sections: ProjectSection[];
   featured: boolean;
+  homepagePriority?: number;
+  homepageDetailPage?: boolean;
+  numberOverview?: boolean;
   modalOnly?: boolean;
   overviewTitle?: string;
   overviewBody?: string;

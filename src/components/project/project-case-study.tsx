@@ -67,6 +67,15 @@ export function ProjectCaseStudy({
           <div>
             <p className="section-kicker">{project.category}</p>
             <h1 id={headingId}>{project.title}</h1>
+            {project.subtitle ? (
+              <p className="case-study__project-subtitle">{project.subtitle}</p>
+            ) : null}
+            {project.numberOverview && project.focus ? (
+              <p className="case-study__hero-context">
+                <span>{project.focus}</span>
+                <span>{project.timeline}</span>
+              </p>
+            ) : null}
           </div>
           {project.year ? <p>{project.year}</p> : null}
         </div>
@@ -96,6 +105,9 @@ export function ProjectCaseStudy({
 
       <section className="case-study__summary" aria-labelledby={`${headingId}-summary`}>
         <div>
+          {project.numberOverview ? (
+            <p className="case-study__index">01 /</p>
+          ) : null}
           <p className="section-kicker">Project summary</p>
           <h2 id={`${headingId}-summary`}>
             {project.overviewTitle ?? "A provisional case-study framework."}
@@ -174,7 +186,7 @@ export function ProjectCaseStudy({
           return (
             <section key={section.title} aria-labelledby={sectionId}>
               <p className="case-study__index">
-                {String(index + 1).padStart(2, "0")}
+                {String(index + (project.numberOverview ? 2 : 1)).padStart(2, "0")}
                 {project.overviewTitle ? " /" : null}
               </p>
               <div>
@@ -188,17 +200,49 @@ export function ProjectCaseStudy({
                   </ol>
                 ) : null}
                 {section.images ? (
-                  <div className="case-study__image-stack">
+                  <div
+                    className={`case-study__image-stack${
+                      section.imageLayout === "gallery"
+                        ? " case-study__image-stack--gallery"
+                        : ""
+                    }`}
+                  >
                     {section.images.map((image) => (
                       <figure className="case-study__image-wrapper" key={image.src}>
-                        <Image
-                          className="case-study__image"
-                          src={image.src}
-                          alt={image.alt}
-                          width={image.width}
-                          height={image.height}
-                          sizes="(max-width: 620px) calc(100vw - 40px), (max-width: 1023px) calc(100vw - 120px), 60vw"
-                        />
+                        {image.label ? (
+                          <p className="case-study__image-label">{image.label}</p>
+                        ) : null}
+                        {section.imageLayout === "gallery" || image.openable ? (
+                          <a
+                            className="case-study__image-link"
+                            href={image.src}
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            aria-label={`Open ${image.alt} at full size`}
+                          >
+                            <Image
+                              className="case-study__image"
+                              src={image.src}
+                              alt={image.alt}
+                              width={image.width}
+                              height={image.height}
+                              sizes={
+                                section.imageLayout === "gallery"
+                                  ? "(max-width: 767px) calc(100vw - 40px), 35vw"
+                                  : "(max-width: 620px) calc(100vw - 40px), (max-width: 1023px) calc(100vw - 120px), 60vw"
+                              }
+                            />
+                          </a>
+                        ) : (
+                          <Image
+                            className="case-study__image"
+                            src={image.src}
+                            alt={image.alt}
+                            width={image.width}
+                            height={image.height}
+                            sizes="(max-width: 620px) calc(100vw - 40px), (max-width: 1023px) calc(100vw - 120px), 60vw"
+                          />
+                        )}
                         {image.caption ? (
                           <figcaption className="case-study__image-caption">
                             {image.caption}

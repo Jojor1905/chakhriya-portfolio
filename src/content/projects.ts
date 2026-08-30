@@ -647,21 +647,32 @@ export const projects: Project[] = [
       },
     ],
   },
+  /*
+   * THESIS: Operational evidence leads; the page moves from observation to a proposed system rather than presenting interface polish as the outcome.
+   * OWN-WORLD: Existing navy-and-ice editorial typography, open process lists, field evidence, and restrained diagram framing.
+   * STORY: Recruiters see the current operation, traced pain points, proposed requirements, redesigned flow, and cautious contribution boundaries.
+   * FIRST VIEWPORT: Punto, its restaurant-analysis focus, academic context, and field-observation photograph establish the evidence immediately.
+   * FORM: A numbered case-study narrative with short explanation, visual evidence, and a concise insight at each stage.
+   */
   {
     slug: "get-out-of-the-building",
-    title: "GET OUT OF THE BUILDING PROJECT",
-    shortTitle: "Get Out of the Building",
-    category: "System Analysis · Business Analysis",
+    title: "Punto",
+    shortTitle: "Punto",
+    subtitle: "Restaurant Process & System Analysis",
+    category: "Business Process Analysis · Systems Analysis",
+    year: "2025",
     summary:
-      "GET OUT OF THE BUILDING PROJECT is a collaborative system-analysis project focused on translating business needs into clear process flows, use cases, and structured functional requirements.",
-    coverImage: "/Image/project/get-out/get-out-1.jpg",
+      "Analyzed the workflow of a real restaurant through field observation, identified operational pain points, and translated the findings into an improved process and system concept.",
+    tagline:
+      "From observing a restaurant’s current operation to defining requirements and a proposed connected workflow.",
+    coverImage: "/Image/project/punto/get-out-1.jpg",
     coverAlt:
-      "Project team gathered with a participant during field research for Get Out of the Building",
+      "Punto project team speaking with restaurant staff during field observation",
     mediaFit: "cover",
-    role: "System Analysis / Business Analysis / Team Collaboration",
-    timeline: "Team-based academic project",
-    focus: "Team Collaboration · System Analysis · Business Analysis",
-    toolsLabel: "Key deliverables",
+    role: "Contributed to field observation, process analysis, requirements analysis, and system documentation",
+    timeline: "May 2025",
+    focus: "CS403 System Analysis and Design · Team Project",
+    toolsLabel: "Analysis deliverables",
     tools: [
       "Business Flow",
       "Development Process Flowchart",
@@ -669,81 +680,200 @@ export const projects: Project[] = [
       "Detailed Use Case",
     ],
     skills: [
-      "System Analysis",
-      "Business Analysis",
-      "Requirement Gathering",
+      "Workflow Analysis",
+      "Process Improvement",
+      "Requirements Analysis",
+      "Systems Analysis",
       "Process Mapping",
       "Use Case Modelling",
-      "Analytical Thinking",
-      "Team Collaboration",
-      "Documentation & Communication",
+      "Field Observation",
     ],
     featured: true,
+    homepagePriority: 100,
+    homepageDetailPage: true,
+    numberOverview: true,
     experienceType: "academic",
     overviewTitle: "Overview",
     overviewBody:
-      "GET OUT OF THE BUILDING PROJECT is a team-based academic project focused on system analysis and business analysis. The goal of the project was to study a real problem context, understand user and business needs, and transform those insights into structured system documents such as business flow, development process flowchart, business use case, and detailed use case.",
+      "Punto began with field observation of a real restaurant operation. The goal was to understand how orders, queues, kitchen communication, inventory, and payments were handled before proposing a more structured digital workflow. This was an academic system-analysis project based on real operational observation; the resulting system remained a proposed concept.",
     sections: [
       {
-        title: "My Role",
-        body: "Role: System Analysis / Business Analysis / Team Collaboration. I contributed to analysing the business process, organising requirements, and translating them into clear visual documentation. My work focused on helping the team structure the project logically — from understanding the problem and stakeholder interactions to presenting the system flow in a way that is easy to understand.",
-      },
-      {
-        title: "Team Collaboration",
-        body: "This project highlights my ability to work effectively in a team. We collaborated to gather information, discuss possible flows, validate assumptions, and refine the documentation together. I learned how to align different ideas, contribute constructively, and ensure that the final output clearly represented the team’s shared understanding of the system.",
-      },
-      {
-        title: "What We Did",
-        body: "We first identified the business context, process, and stakeholders. Then we translated the requirements into structured system artefacts including a business flow, development process flowchart, business use case, and detailed use case.",
+        title: "Understanding the Current Workflow",
+        body: "Rather than starting with a system solution, we first mapped how the restaurant operated in practice and where information moved between customers, staff, kitchen operations, inventory, and payment. The observation covered customer ordering, queue and service handling, communication between the counter and kitchen, stock awareness, and payment.",
         images: [
           {
-            src: "/Image/project/get-out/dev-process-flow.png",
-            alt: "Development process flowchart showing the customer and restaurant order journey",
-            width: 1086,
-            height: 1448,
+            src: "/Image/project/punto/business-flow.png",
+            alt: "Current restaurant business flow showing store owner, cashier, and kitchen activities with observed workflow problems",
+            width: 1491,
+            height: 1055,
+            label: "Current process",
+            openable: true,
             caption:
-              "Development process flowchart translating the order journey into a clear sequence of customer and restaurant actions.",
+              "Current process — the observed flow highlights where order details, stock information, billing, queue handling, and service handoffs could break down.",
+          },
+        ],
+        subsections: [
+          {
+            title: "Process insight",
+            body: "Mapping the operation before proposing technology made the relationships between front-counter work, kitchen preparation, stock decisions, and payment more visible.",
           },
         ],
       },
       {
-        title: "Key Deliverables",
-        points: [
-          "Business Flow",
-          "Development Process Flowchart",
-          "Business Use Case",
-          "Detailed Use Case",
+        title: "Observation & Pain Points",
+        body: "Several problems were not isolated UI issues. They came from information being passed manually between different parts of the operation.",
+        impactPoints: [
+          {
+            title: "Order errors or forgotten orders",
+            body: "Incomplete notes and manual communication could cause menu items, special requests, or entire orders to be missed during busy periods.",
+          },
+          {
+            title: "Queue and service delays",
+            body: "An unclear cooking sequence and inconsistent handoff status could slow preparation or leave completed items waiting to be served.",
+          },
+          {
+            title: "Limited stock visibility",
+            body: "Inaccurate shopping lists and limited records of frequently used ingredients made shortages and over-ordering harder to prevent.",
+          },
+          {
+            title: "Payment or change mistakes",
+            body: "Manual price calculation and incomplete order details could affect the final bill or lead to incorrect change.",
+          },
+          {
+            title: "Disconnected order management",
+            body: "Without a connected POS and order-management flow, the counter, kitchen, inventory, and sales records depended on separate manual handoffs.",
+          },
+        ],
+      },
+      {
+        title: "From Pain Points to Requirements",
+        body: "The observations were translated into proposed system requirements for the academic concept. These requirements were derived from the analysis and were not validated as production requirements in a live deployment.",
+        impactPoints: [
+          {
+            title: "Centralized order management",
+            body: "Keep order details and status in one structured flow instead of relying on separate handwritten or verbal handoffs.",
+          },
+          {
+            title: "POS support",
+            body: "Record selected items, calculate totals, and connect the order with payment and receipt information.",
+          },
+          {
+            title: "Kitchen order visibility",
+            body: "Present confirmed orders and queue details to kitchen staff in a clearer preparation sequence.",
+          },
+          {
+            title: "Inventory and stock management",
+            body: "Support stock updates and improve awareness of ingredient availability for operational decisions.",
+          },
+          {
+            title: "Sales reporting",
+            body: "Record completed sales so the restaurant can review daily activity through a more consistent source of information.",
+          },
+          {
+            title: "Receipt and payment support",
+            body: "Connect the final total, payment method, receipt, and queue number within the proposed order flow.",
+          },
+        ],
+      },
+      {
+        title: "Designing the To-Be Workflow",
+        body: "The proposed workflow connects customer and staff activity with shared order information across ordering, payment, kitchen preparation, queue handling, and sales records. Stock management is a connected capability derived from the business use case rather than a separate step in this process diagram.",
+        steps: [
+          "Customer / Staff",
+          "POS / Order Management",
+          "Payment / Receipt",
+          "Kitchen Display / Queue",
+          "Sales Reporting",
         ],
         images: [
           {
-            src: "/Image/project/get-out/business-usecase.png",
-            alt: "Business use case diagram for a restaurant management system",
+            src: "/Image/project/punto/dev-process-flow.png",
+            alt: "Proposed restaurant process connecting customer ordering, POS, payment, kitchen display, queue handling, and sales recording",
+            width: 1086,
+            height: 1448,
+            label: "Proposed process",
+            openable: true,
+            caption:
+              "Proposed process — a to-be order flow connecting customer actions with POS support, receipts, kitchen visibility, queue handling, and sales recording.",
+          },
+        ],
+        subsections: [
+          {
+            title: "Redesign principle",
+            body: "The to-be workflow was designed around shared order information so that each operational step could refer to the same transaction rather than recreate it through a new manual handoff.",
+          },
+        ],
+      },
+      {
+        title: "Proposed System",
+        body: "The concept translated each workflow problem into a proposed capability. It describes a system direction for the academic project, not a production architecture.",
+        impactPoints: [
+          {
+            title: "POS",
+            body: "Supports structured order entry, total calculation, payment information, and receipt generation.",
+          },
+          {
+            title: "Kitchen Display System",
+            body: "Makes confirmed orders and queue details visible to kitchen staff for preparation and handoff.",
+          },
+          {
+            title: "Inventory Management",
+            body: "Supports stock updates and clearer awareness of ingredient availability.",
+          },
+          {
+            title: "Sales & Reporting",
+            body: "Records completed transactions and supports review of daily sales activity.",
+          },
+          {
+            title: "Payment & Receipt Support",
+            body: "Connects the order total with payment handling, a receipt, and a customer queue number.",
+          },
+        ],
+      },
+      {
+        title: "System Design",
+        body: "The analysis was documented at two levels: a business view of the main actors and system interactions, followed by a more detailed view of the take-order behavior. Each diagram can be opened at full size.",
+        imageLayout: "gallery",
+        images: [
+          {
+            src: "/Image/project/punto/business-usecase.png",
+            alt: "Business use case for the proposed Punto restaurant management system",
             width: 1448,
             height: 1086,
+            openable: true,
             caption:
-              "Business use case mapping the system boundary, stakeholders, and core restaurant-management activities.",
+              "Business Use Case — defines the major interactions between operational actors and the proposed restaurant system.",
           },
           {
-            src: "/Image/project/get-out/detail-usecase.png",
-            alt: "Detailed take-order use case with activity and sequence diagrams",
+            src: "/Image/project/punto/detail-usecase.png",
+            alt: "Detailed take-order use case with system, activity, and sequence diagrams",
             width: 1086,
             height: 1448,
+            openable: true,
             caption:
-              "Detailed use case connecting system interactions with activity and sequence-level documentation.",
+              "Detailed Use Case — breaks the take-order interaction into more detailed functional behavior.",
           },
         ],
       },
       {
-        title: "Key Skills Highlighted",
+        title: "My Contribution",
+        body: "This was a team project. I participated in the restaurant field observation and contributed to identifying workflow pain points, analysing the process, supporting requirements analysis, and developing system-flow and diagram documentation with the team.",
         points: [
-          "System Analysis",
-          "Business Analysis",
-          "Requirement Gathering",
-          "Process Mapping",
-          "Use Case Modelling",
-          "Analytical Thinking",
-          "Team Collaboration",
-          "Documentation & Communication",
+          "Participated in field observation of the restaurant operation",
+          "Contributed to identifying operational pain points",
+          "Worked on process and requirements analysis",
+          "Supported system-flow and diagram development",
+          "Collaborated on refining the team’s shared system documentation",
+        ],
+      },
+      {
+        title: "Limitations & Learnings",
+        body: "This project taught me that operational problems often come from the way information moves through a process, not only from the interface itself. It also showed me the importance of understanding the current workflow before proposing technology.",
+        subsections: [
+          {
+            title: "Limitation",
+            body: "The proposed system remained an academic design concept and was not implemented or validated in a live restaurant environment.",
+          },
         ],
       },
     ],

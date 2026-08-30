@@ -42,9 +42,11 @@ export function HomePage({ dictionary }: HomePageProps) {
     contact,
     footer,
   } = dictionary;
-  const selectedProjects = projects.filter(
-    (project) => project.experienceType !== "internship",
-  );
+  const selectedProjects = projects
+    .filter((project) => project.experienceType !== "internship")
+    .sort(
+      (a, b) => (b.homepagePriority ?? 0) - (a.homepagePriority ?? 0),
+    );
   const internshipProjects = projects.filter(
     (project) => project.experienceType === "internship",
   );

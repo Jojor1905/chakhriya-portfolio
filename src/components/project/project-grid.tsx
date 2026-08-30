@@ -28,7 +28,7 @@ export function ProjectGrid({
             index={index}
             returnTo={returnTo}
             showCardMetadata={showCardMetadata}
-            onSelect={onProjectSelect}
+            onSelect={project.homepageDetailPage ? undefined : onProjectSelect}
             videoPlaybackEnabled={videoPlaybackEnabled}
           />
         </StaggerItem>

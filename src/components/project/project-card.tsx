@@ -62,10 +62,16 @@ export function ProjectCard({
             </div>
           </>
         ) : null}
+        {!shouldShowMetadata && project.homepagePriority ? (
+          <p className="project-card__context">{project.category}</p>
+        ) : null}
         <div className="project-card__title-row">
           <h3>{project.shortTitle ?? project.title}</h3>
           <ArrowUpRightIcon className="project-card__arrow arrow-icon" aria-hidden="true" />
         </div>
+        {project.subtitle ? (
+          <p className="project-card__subtitle">{project.subtitle}</p>
+        ) : null}
         <p className="project-card__summary">{project.summary}</p>
       </div>
     </>

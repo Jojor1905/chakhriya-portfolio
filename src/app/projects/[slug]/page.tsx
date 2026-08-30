@@ -28,7 +28,7 @@ export async function generateMetadata({
   }
 
   return {
-    title: project.title,
+    title: [project.title, project.subtitle].filter(Boolean).join(" — "),
     description: project.summary,
   };
 }
