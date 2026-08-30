@@ -222,12 +222,13 @@ export const projects: Project[] = [
   },
   {
     slug: "skin-analysis-line-oa",
-    title: "Wela AI Skincare Prototype",
+    title: "Wela Skin AI",
     shortTitle: "Wela",
-    category: "AI Prototype Development · Skincare",
+    subtitle: "AI-Assisted Product Prototype",
+    category: "AI Prototype · API Integration · Full-Stack Experimentation",
     year: "2026",
     summary:
-      "A working prototype that connects AI-assisted skin analysis with personalised skincare recommendations.",
+      "Built an end-to-end AI-assisted prototype combining front-end and back-end development, API integration, AI model experimentation, and recommendation logic.",
     coverImage: "/Image/project/skincare/skincare-2.png",
     coverAlt:
       "Wela prototype screens showing image submission, skin analysis results, and skincare recommendations",
@@ -247,8 +248,9 @@ export const projects: Project[] = [
         ariaLabel: "Open Wela Skin AI repository on GitHub",
       },
     ],
-    role: "Front-end, Back-end, and AI Prototype Developer",
-    timeline: "Prototype & Learning Project · 2026",
+    role: "Contributed to front-end, back-end, API integration, and AI prototype development",
+    timeline: "2026",
+    focus: "Allmass Idea Co., Ltd. · Internship Project",
     tools: [
       "Front-end Prototype Development",
       "Back-end Prototype Development",
@@ -262,88 +264,110 @@ export const projects: Project[] = [
     ],
     featured: true,
     experienceType: "internship",
-    organisation: "Allmass Idea",
-    contextLabel: "Allmass Idea Internship Project",
-    overviewTitle: "Project Overview",
+    organisation: "Allmass Idea Co., Ltd.",
+    contextLabel: "Allmass Idea Co., Ltd. Internship Project",
+    homepagePriority: 90,
+    homepageDetailPage: true,
+    numberOverview: true,
+    overviewTitle: "Overview",
     overviewBody:
-      "Wela is an AI-assisted skincare prototype that explores how skin analysis can be connected with personalised skincare recommendations through a working digital system. In this project, I focused on building the prototype across multiple technical parts, including the front end, back end, AI model training, and API integration. The project was also an important hands-on learning experience for me. I used ChatGPT Codex CLI to explore unfamiliar technologies, understand implementation approaches, debug issues, and gradually connect each part of the system into a functional prototype.",
+      "Wela Skin AI explored how facial analysis and user-provided information could be combined to support personalised skincare recommendations. My work focused on translating the concept into an end-to-end technical prototype by connecting the interface, backend API, AI model, and recommendation logic. This was an internship prototype project, not a production system.",
     sections: [
       {
-        title: "What I Built",
-        subsections: [
-          {
-            title: "Front-end Prototype",
-            body: "Built the front-end prototype for the user flow, including image submission, questionnaire input, analysis results, and product recommendation screens.",
-          },
-          {
-            title: "AI Model Training",
-            body: "Experimented with training an AI model for the prototype to analyse facial images and identify selected skin concerns.",
-          },
-          {
-            title: "Back-end Prototype",
-            body: "Developed a lightweight back-end prototype to receive image data, communicate with the AI model, and return structured analysis results.",
-          },
-          {
-            title: "API Integration",
-            body: "Connected the front end, back end, AI analysis, and recommendation flow through APIs to create an end-to-end prototype system.",
-          },
+        title: "From User Input to Recommendation",
+        body: "The prototype connected multiple components rather than treating the AI model as a standalone feature. The confirmed flow begins in LINE LIFF, gathers consent and a face photo, sends the image for analysis, combines the result with questionnaire responses, and returns personalised product recommendations.",
+        steps: [
+          "LINE LIFF",
+          "Consent",
+          "Face Photo",
+          "API /predict",
+          "AI Skin Analysis",
+          "Questionnaire",
+          "Recommendation Logic / Product API",
+          "Personalised Recommendations",
         ],
       },
       {
-        title: "Development Approach",
-        body: "I developed the prototype step by step, starting from the core system flow and then connecting each part of the application. This project gave me the opportunity to learn how front-end development, back-end services, AI model experimentation, and API integration work together in a single prototype. Because several parts of the implementation were new to me, I relied on hands-on testing and iterative learning with ChatGPT Codex CLI to better understand the technical workflow and improve the prototype over time.",
-      },
-      {
-        title: "System Workflow",
-        body: "The prototype connects the user interface, back-end service, AI analysis model, questionnaire data, and recommendation logic into one end-to-end workflow.",
+        title: "System Flow",
+        body: "The system flow connects the user-facing LINE LIFF experience to the front-end prototype, backend API, AI analysis model, questionnaire data, and product recommendation logic. The flow diagram documents the prototype’s major handoffs rather than an enterprise architecture.",
         images: [
           {
             src: "/Image/project/skincare/wela-flow.png",
-            alt: "Wela prototype workflow connecting image submission, questionnaire data, back-end processing, AI analysis, and skincare recommendations",
+            alt: "Wela system workflow from LINE LIFF and consent through API analysis and product recommendations",
             width: 1055,
             height: 1491,
+            openable: true,
             caption:
-              "Prototype system workflow — from image submission and AI analysis to personalised skincare recommendations.",
+              "System flow — LINE LIFF, FastAPI backend, AI analysis, and recommendation logic work together as one prototype workflow.",
           },
         ],
       },
       {
-        title: "AI-assisted Development",
-        body: "ChatGPT Codex CLI played an important role in my learning and development process throughout this project. I used it to explore technical approaches, understand unfamiliar concepts, debug implementation issues, and learn how to connect the front end, back end, and AI workflow into a working prototype.",
+        title: "Front-end & User Input",
+        body: "I developed parts of the front-end prototype to guide users through consent, face-photo submission, questionnaire responses, analysis status, and recommendation results. The interface needed to make the technical flow understandable and usable while collecting the inputs required by the prototype.",
+        images: [
+          {
+            src: "/Image/project/skincare/Skincare1.png",
+            alt: "Wela skincare prototype screens showing analysis results and product recommendation context",
+            width: 1024,
+            height: 768,
+            openable: true,
+            caption:
+              "User-facing prototype — interface screens communicate the analysis concept and provide a path toward a skincare plan.",
+          },
+        ],
       },
       {
-        title: "Tools & Technologies",
+        title: "Back-end & API Integration",
+        body: "I developed parts of the back-end prototype and connected the front end to the analysis service through an API. The confirmed prototype flow sends a face image through the /predict endpoint, receives a structured AI result, and passes that result into the recommendation flow. Separating the interface from the processing layer made the prototype easier to test and iterate component by component.",
+        steps: [
+          "Front-end request",
+          "API endpoint",
+          "Model processing",
+          "Structured response",
+          "Recommendation flow",
+        ],
+      },
+      {
+        title: "AI Prototype",
+        body: "I experimented with training an AI prototype model to analyse facial images and identify selected skin concerns. The model was integrated as an experimental component of the product flow; this project does not claim production accuracy, medical validity, or dermatological diagnosis.",
+      },
+      {
+        title: "Recommendation Logic",
+        body: "The product experience did not end at the AI output. The prototype combined the AI result with questionnaire information and rule-based recommendation logic, then used product data to present suitable skincare recommendations. This showed me that AI is one component inside a larger product and business workflow.",
+        steps: [
+          "AI analysis result",
+          "Questionnaire responses",
+          "Rule-based recommendation logic",
+          "Product API",
+          "Recommendation result",
+        ],
+      },
+      {
+        title: "My Contribution",
+        body: "I contributed across the prototype rather than working only on the interface. My work included front-end and back-end prototype development, API communication, AI model training and experimentation, implementation, and debugging. I also used ChatGPT Codex CLI as a development assistant for technical research, implementation guidance, debugging, and understanding unfamiliar parts of the stack.",
+        points: [
+          "Developed parts of the front-end prototype",
+          "Developed parts of the back-end prototype",
+          "Integrated API communication",
+          "Trained and experimented with the AI prototype model",
+          "Implemented and debugged connected prototype components",
+          "Used ChatGPT Codex CLI to support technical research and learning",
+        ],
+      },
+      {
+        title: "What I Had to Figure Out",
+        body: "The main challenge was connecting several unfamiliar prototype components into a flow that could be tested end to end. I worked through request and response handling, model-output integration, recommendation logic, and debugging across the front end, backend, and AI workflow.",
+      },
+      {
+        title: "Limitations & Learnings",
+        body: "This project was an exploratory prototype rather than a production system. It helped me understand that building an AI-enabled product requires more than training a model—the model must fit into a reliable flow of user input, APIs, business logic, and understandable outputs. The experience strengthened my confidence in learning unfamiliar technical components through research, experimentation, and debugging.",
         subsections: [
           {
-            title: "Development",
-            body: "Technical work used to connect the application into a functional prototype.",
-            points: [
-              "Front-end Prototype Development",
-              "Back-end Prototype Development",
-              "FastAPI",
-              "REST API",
-            ],
-          },
-          {
-            title: "AI",
-            body: "Experimentation used to support the prototype's image-analysis workflow.",
-            points: ["AI Model Training", "Computer Vision", "Image Analysis"],
-          },
-          {
-            title: "Platform",
-            body: "Platform used to connect the prototype with a LINE-based experience.",
-            points: ["LINE LIFF"],
-          },
-          {
-            title: "AI-assisted Development",
-            body: "AI-assisted tool used for technical learning, experimentation, and debugging.",
-            points: ["ChatGPT Codex CLI"],
+            title: "Portfolio connection",
+            body: "Punto focused on understanding and redesigning an operational process. Wela helped me explore the next step: connecting multiple technical components into an AI-assisted product prototype.",
           },
         ],
-      },
-      {
-        title: "Key Learning",
-        body: "This project helped me understand how different technical components — front-end development, back-end services, AI models, and APIs — can work together within a functional prototype. It also strengthened my ability to learn unfamiliar technologies independently, solve implementation problems through experimentation, and use AI-assisted tools to support the development process.",
       },
     ],
   },

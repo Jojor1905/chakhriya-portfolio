@@ -43,12 +43,16 @@ export function HomePage({ dictionary }: HomePageProps) {
     footer,
   } = dictionary;
   const selectedProjects = projects
-    .filter((project) => project.experienceType !== "internship")
+    .filter(
+      (project) =>
+        project.experienceType !== "internship" || project.homepageDetailPage,
+    )
     .sort(
       (a, b) => (b.homepagePriority ?? 0) - (a.homepagePriority ?? 0),
     );
   const internshipProjects = projects.filter(
-    (project) => project.experienceType === "internship",
+    (project) =>
+      project.experienceType === "internship" && !project.homepageDetailPage,
   );
   const internshipPeriod = [
     internshipExperience.organisation,
