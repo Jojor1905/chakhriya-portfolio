@@ -1459,6 +1459,57 @@ main {
   }
 }
 
+/* AI-BPI role positioning: compact supporting copy in the existing hero. */
+.hero__supporting {
+  max-width: 54ch;
+  margin: 0.875rem 0 0;
+  color: rgb(217 231 238 / 78%);
+  font-size: 0.9375rem;
+  line-height: 1.65;
+  animation: hero-support-arrival 600ms var(--motion-ease-out) 300ms both;
+}
+
+/* Skills remain in the existing four-card layout, with explicit evidence-led lists. */
+.skill-card__items {
+  display: grid;
+  gap: 0;
+  margin: 1.25rem 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.skill-card__items li {
+  padding-block: 0.625rem;
+  border-top: 1px solid #e3eaee;
+  color: #29495c;
+  font-size: 0.875rem;
+  font-weight: 500;
+  line-height: 1.4;
+  transition: border-color 280ms ease, color 280ms ease;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .skills__card:hover .skill-card__items li {
+    border-color: rgb(220 234 242 / 18%);
+    color: #f7f8f6;
+  }
+}
+
+@media (max-width: 767px) {
+  .hero__supporting {
+    margin-top: 0.75rem;
+    font-size: 0.9375rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hero__supporting,
+  .skill-card__items li {
+    animation: none;
+    transition: none;
+  }
+}
+
 .project-pagination {
   display: grid;
   grid-template-columns: 1fr 1fr;

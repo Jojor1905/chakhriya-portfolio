@@ -1,6 +1,7 @@
 export type SkillCardContent = {
   title: string;
   description: string;
+  items: readonly string[];
   icon: {
     src: string;
     alt: string;

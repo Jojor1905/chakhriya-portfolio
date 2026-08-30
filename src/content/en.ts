@@ -2,17 +2,17 @@ import type { Dictionary } from "./types";
 
 export const en: Dictionary = {
   meta: {
-    title: "Product Designer & Creative Technologist",
+    title: "Computer Science Portfolio — AI & Process Improvement",
     description:
-      "A portfolio connecting product design, frontend implementation, and AI-assisted development.",
+      "A Computer Science portfolio focused on AI-assisted problem solving, process improvement, and practical digital solutions.",
   },
   nav: {
     about: "About",
     education: "Education",
     skills: "Skills",
-    projects: "Work",
+    projects: "Projects",
     experience: "Experience",
-    activity: "Activity",
+    activity: "Activities",
     certificate: "Certificates",
     contact: "Contact",
     menuLabel: "Primary navigation",
@@ -20,10 +20,12 @@ export const en: Dictionary = {
     mobileMenuLabel: "Mobile navigation",
   },
   hero: {
-    label: "Product Designer & Creative Technologist",
-    title: "Hello, I'm Chakhriya Korada",
+    label: "AI · Process Improvement · Digital Solutions",
+    title: "Hello, I’m Chakhriya Korada",
     subtitle:
-      "I'm a fourth-year student at Bangkok University, Faculty of Information Technology and Innovation, majoring in Computer Science.",
+      "Computer Science student exploring how AI, technology, and user-centered thinking can improve real business processes.",
+    supportingText:
+      "I combine technical problem-solving, workflow analysis, and product thinking to turn operational challenges into practical digital solutions.",
     primaryAction: "My CV",
     secondaryAction: "LinkedIn",
   },
@@ -61,34 +63,6 @@ export const en: Dictionary = {
     title: "Certificates",
     note:
       "A selection of certificates and learning achievements that support my design, technology, and product-development journey.",
-  },
-  process: {
-    kicker: "How I work",
-    title: "Move between the human question and the buildable answer.",
-    intro:
-      "The process adapts to each problem, but it keeps user needs, product reasoning, and technical feasibility in the same conversation.",
-    steps: [
-      {
-        number: "A",
-        title: "Frame",
-        body: "Clarify the people, context, constraints, and decision the product must support.",
-      },
-      {
-        number: "B",
-        title: "Make sense",
-        body: "Map flows, evidence, edge cases, and the system behind the visible interface.",
-      },
-      {
-        number: "C",
-        title: "Prototype",
-        body: "Use the right fidelity to test structure, interaction, language, and AI behaviour.",
-      },
-      {
-        number: "D",
-        title: "Bring it closer to real",
-        body: "Connect design intent to responsive frontend implementation and technical trade-offs.",
-      },
-    ],
   },
   capabilities: {
     kicker: "Capabilities",
@@ -139,26 +113,27 @@ export const en: Dictionary = {
       accent: "Statement",
     },
     body: [
-      "My interest lies in finding the right balance between innovation and human behaviour. I am passionate about developing intelligent systems through AI model training while applying UX/UI design principles to ensure that everyday users can interact with technology without feeling overwhelmed by complexity.",
-      "For my internship, I hope to take part in a real-world product development process and learn how ideas are transformed into tangible solutions. Because technology and design never stand still, I am committed to continuous learning and self-improvement so that I am always ready to take on new challenges.",
+      "With a Computer Science background, I am interested in how technology can improve the way people and businesses work. My experience spans AI-assisted prototyping, workflow analysis, user research, API integration, and digital product development.",
+      "I enjoy breaking down complex problems, understanding how a process currently works, identifying pain points, and exploring whether the solution should involve process redesign, automation, AI, or a digital product.",
+      "My UX/UI and user research experience helps me consider not only whether a solution can be built, but whether it is understandable and practical for the people who use it.",
     ],
   },
   skills: {
     label: "Skills",
     title: "Skills & Tools",
     subtitle:
-      "A selection of tools, methods, and technologies I use across design, development, AI, and product work.",
+      "Genuine skills developed through university work, projects, and hands-on technical prototyping.",
   },
   contact: {
     kicker: "Contact",
     title: "Let’s Connect",
     body:
-      "I’m currently open to internship, co-op, and collaborative opportunities in UX/UI design, AI-assisted product development, and creative technology. Feel free to contact me to discuss a project or opportunity.",
+      "I’m currently open to internship, co-op, and collaborative opportunities involving AI-assisted problem solving, process improvement, and practical digital solutions. Feel free to contact me to discuss a project or opportunity.",
   },
   footer: {
     note: "Portfolio · Selected content is being reviewed",
     location: "Bangkok, Thailand · UTC+7",
-    status: "Product Designer & Creative Technologist",
+    status: "Computer Science · AI & Process Improvement",
     backToTop: "Back to top",
   },
 };

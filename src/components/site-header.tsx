@@ -15,11 +15,10 @@ export function SiteHeader({ nav, tone = "light" }: SiteHeaderProps) {
   const activeTone = tone === "dark" && isHeroVisible ? "dark" : "light";
   const links = [
     { href: "/#about", label: nav.about },
-    { href: "/#education", label: nav.education },
-    { href: "/#skills", label: nav.skills },
     { href: "/#projects", label: nav.projects },
-    { href: "/#internship", label: nav.experience },
     { href: "/#activity", label: nav.activity },
+    { href: "/#skills", label: nav.skills },
+    { href: "/#certificate", label: nav.certificate },
     { href: "/#contact", label: nav.contact },
   ];
 

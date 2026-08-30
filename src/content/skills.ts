@@ -5,39 +5,73 @@ import type {
 
 export const skillCards: SkillCardContent[] = [
   {
-    title: "Design & UX",
+    title: "AI & Technology",
     description:
-      "Tools and UX methods for shaping, prototyping, and evaluating digital experiences.",
-    icon: {
-      src: "/Image/icons/figma.svg",
-      alt: "Figma logo",
-    },
-  },
-  {
-    title: "Programming & Development",
-    description:
-      "Development tools and programming environments used for prototyping and technical implementation.",
-    icon: {
-      src: "/Image/icons/python.svg",
-      alt: "Python logo",
-    },
-  },
-  {
-    title: "AI & Computer Vision",
-    description:
-      "AI and computer-vision tools used for experimentation, dataset preparation, and prototype model development.",
+      "Technical skills used to investigate ideas and create practical AI-assisted prototypes.",
+    items: [
+      "Python",
+      "Generative AI",
+      "Computer Vision",
+      "YOLO",
+      "OpenCV",
+      "API Integration",
+      "AI-assisted Prototyping",
+    ],
     icon: {
       src: "/Image/icons/roboflow.svg",
       alt: "Roboflow logo",
     },
   },
   {
-    title: "Product & Business",
+    title: "Process & Business Analysis",
     description:
-      "Product and business frameworks used to structure problems, prioritise ideas, and support product decisions.",
+      "Methods used to understand how work happens and where a digital solution may help.",
+    items: [
+      "Workflow Analysis",
+      "Process Improvement",
+      "Pain Point Identification",
+      "Requirements Analysis",
+      "Process Mapping",
+      "Use Case Analysis",
+      "Systems Analysis",
+    ],
     icon: {
       src: "/Image/icons/jira.svg",
       alt: "Jira logo",
+    },
+  },
+  {
+    title: "Product & User",
+    description:
+      "User-centered skills that help keep technical solutions understandable and practical.",
+    items: [
+      "User Research",
+      "User Flow",
+      "Prototyping",
+      "Usability Testing",
+      "Figma",
+      "UX/UI Design",
+    ],
+    icon: {
+      src: "/Image/icons/figma.svg",
+      alt: "Figma logo",
+    },
+  },
+  {
+    title: "Tools",
+    description:
+      "Tools used across research, prototyping, development, and AI experimentation.",
+    items: [
+      "ChatGPT",
+      "Codex CLI",
+      "GitHub",
+      "Google Colab",
+      "Kaggle",
+      "Roboflow",
+    ],
+    icon: {
+      src: "/Image/icons/github.svg",
+      alt: "GitHub logo",
     },
   },
 ];
@@ -88,6 +122,14 @@ export const toolLogos: ToolLogoContent[] = [
 ];
 
 export const methodsAndFrameworks = [
+  "Workflow Analysis",
+  "Process Improvement",
+  "Pain Point Identification",
+  "Requirements Analysis",
+  "Process Mapping",
+  "Use Case Analysis",
+  "Systems Analysis",
+  "User Research",
   "Design Thinking",
   "UX Research",
   "Point of View (POV)",

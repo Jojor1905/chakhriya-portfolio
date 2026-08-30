@@ -18,7 +18,7 @@ export function HeroHeading({ id, title }: HeroHeadingProps) {
       : [title];
 
   return (
-    <h1 id={id} aria-label={title}>
+    <h1 id={id} className="hero-title" aria-label={title}>
       {lines.map((line, index) => (
         <span className="hero-title__mask" aria-hidden="true" key={line}>
           <span

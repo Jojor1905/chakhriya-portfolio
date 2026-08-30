@@ -3,6 +3,7 @@ import { ActivityList } from "@/components/activity/activity-list";
 import { CertificateSlider } from "@/components/certificate/certificate-slider";
 import { ContactSection } from "@/components/contact/contact-section";
 import { EducationTimeline } from "@/components/education/education-timeline";
+import { HeroHeading } from "@/components/hero/hero-heading";
 import { HeroPortrait } from "@/components/hero/hero-portrait";
 import { HeroScene } from "@/components/hero/hero-scene";
 import { Reveal, StaggerGroup, StaggerItem } from "@/components/motion/reveal";
@@ -41,7 +42,6 @@ export function HomePage({ dictionary }: HomePageProps) {
     contact,
     footer,
   } = dictionary;
-  const [heroRole, heroTechnology] = hero.label.split(" & ");
   const selectedProjects = projects.filter(
     (project) => project.experienceType !== "internship",
   );
@@ -63,12 +63,11 @@ export function HomePage({ dictionary }: HomePageProps) {
           <HeroScene>
             <div className="hero__content">
               <p className="hero__label">{hero.label}</p>
-              <h1 id="hero-title" className="hero-title">
-                <span className="hero-title__line">{heroRole}</span>
-                <span className="hero-title__line">&amp; {heroTechnology}</span>
-              </h1>
-              <p className="hero__name">{hero.title.replace("Hello, I'm ", "")}</p>
+              <HeroHeading id="hero-title" title={hero.title} />
               <p className="hero__subtitle">{hero.subtitle}</p>
+              {hero.supportingText ? (
+                <p className="hero__supporting">{hero.supportingText}</p>
+              ) : null}
               <div className="hero__actions">
                 <a
                   className="button button--primary"
@@ -158,7 +157,7 @@ export function HomePage({ dictionary }: HomePageProps) {
               distance={18}
               aria-labelledby="tools-logo-title"
             >
-              <h3 id="tools-logo-title">Tools &amp; Technologies</h3>
+              <h3 id="tools-logo-title">Selected Tools</h3>
               <ToolLogoGrid tools={toolLogos} />
             </Reveal>
             <Reveal

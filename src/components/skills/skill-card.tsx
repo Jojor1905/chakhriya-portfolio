@@ -21,6 +21,11 @@ export function SkillCard({ card }: SkillCardProps) {
       <div className="skill-card__intro">
         <h3>{card.title}</h3>
         <p>{card.description}</p>
+        <ul className="skill-card__items">
+          {card.items.map((item) => (
+            <li key={item}>{item}</li>
+          ))}
+        </ul>
       </div>
     </article>
   );

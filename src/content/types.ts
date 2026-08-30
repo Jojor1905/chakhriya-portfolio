@@ -20,6 +20,7 @@ export type Dictionary = {
     label: string;
     title: string;
     subtitle: string;
+    supportingText?: string;
     primaryAction: string;
     secondaryAction: string;
   };
@@ -41,16 +42,6 @@ export type Dictionary = {
     title: string;
     note: string;
   };
-  process: {
-    kicker: string;
-    title: string;
-    intro: string;
-    steps: Array<{
-      number: string;
-      title: string;
-      body: string;
-    }>;
-  };
   capabilities: {
     kicker: string;
     title: string;
@@ -65,7 +56,7 @@ export type Dictionary = {
       base: string;
       accent: string;
     };
-    body: [string, string];
+    body: string[];
   };
   skills: {
     label: string;
